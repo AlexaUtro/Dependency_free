@@ -1,4 +1,10 @@
 /* Desktop viewer for the three module 1 flip cards. */
+@font-face {
+  font-family: Roboto;
+  src: url("../fonts/roboto/roboto-regular.woff2") format("woff2");
+  font-display: swap;
+}
+
 .m1-card-enlarge {
   display: none;
   position: absolute;
@@ -9,9 +15,8 @@
   border: 0;
   border-radius: 6px;
   color: #fff;
-  background: #222;
-  font: inherit;
-  font-size: 13px;
+  background: #0A466E;
+  font: 12px Roboto, sans-serif;
   cursor: pointer;
 }
 
@@ -30,8 +35,12 @@
   margin: 0;
   padding: 16px 56px;
   border: 0;
-  background: #171717;
+  background: transparent;
   color: #fff;
+}
+
+.m1-card-viewer::backdrop {
+  background: rgb(10 70 110 / 60%);
 }
 
 .m1-card-viewer[open] {
