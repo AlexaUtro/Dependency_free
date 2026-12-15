@@ -40,7 +40,7 @@
 }
 
 .m1-card-viewer::backdrop {
-  background: rgb(10 70 110 / 40%);
+  background: rgb(10 70 110 / 70%);
 }
 
 .m1-card-viewer[open] {
