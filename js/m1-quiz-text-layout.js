@@ -17,6 +17,31 @@
       }
     }
   }
+  function fitQuestion(slide, scale) {
+    const title = slide.querySelector('.player-shape-view_direction .published-rich-text');
+    const answers = slide.querySelector('.player-shape-view_content:has(.choice-view)');
+    if (!title || !answers) {
+      slide.classList.remove('m1-fit-question');
+      return;
+    }
+
+    for (const br of title.querySelectorAll('br')) br.replaceWith(' ');
+    slide.classList.add('m1-fit-question');
+
+    const availableHeight = slide.offsetHeight * scale;
+    const targetSize = Math.min(20, Math.max(15, availableHeight * 0.095));
+    const lastAnswer = answers.querySelector('.column-container');
+    if (!lastAnswer) return;
+    const stage = slide.getBoundingClientRect();
+
+    for (let size = targetSize; size >= 10; size -= 0.5) {
+      slide.style.setProperty('--m1-answer-font', (size / scale) + 'px');
+      slide.style.setProperty('--m1-question-font', ((size + 2) / scale) + 'px');
+      slide.style.setProperty('--m1-answers-top', (title.offsetHeight + 58) + 'px');
+      if (lastAnswer.getBoundingClientRect().bottom <= stage.bottom - 5) break;
+    }
+  }
+
   function refresh() {
     pending = false;
     const slide = document.querySelector('.quiz-slide-visualizer');
@@ -35,6 +60,8 @@
     slide.style.setProperty('--m1-slide-text-left', ((bounds.left + gutter - stage.left) / scale) + 'px');
     slide.style.setProperty('--m1-slide-text-width', ((bounds.width - 2 * gutter) / scale) + 'px');
     slide.classList.add('m1-wide-slide');
+    if (!result) fitQuestion(slide, scale);
+    else slide.classList.remove('m1-fit-question');
   }
 
   function schedule() {
