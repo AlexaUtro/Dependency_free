@@ -68,6 +68,16 @@ html.m1-quiz-result .quiz-control-panel::before {
     width: 100% !important;
   }
 
+  .quiz-tablet-skin .m1-wide-slide .choice-content {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .quiz-tablet-skin .m1-wide-slide .choice-view__rich-text-view {
+    width: 100% !important;
+    height: auto !important;
+  }
+
   .quiz-tablet-skin .m1-wide-slide .player-shape-view_direction .published-rich-text {
     left: 0 !important;
     width: 100% !important;

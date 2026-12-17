@@ -1,10 +1,26 @@
 /* Reflow the exported slide text at its current scale on landscape phones. */
 (() => {
   const landscape = matchMedia('(orientation: landscape) and (max-height: 600px)');
+  const preposition = /(^|[^\p{L}\p{N}\u2011-])(без|близ|в|во|вне|для|до|за|из|из[\u2011-](?:за|под)|к|ко|меж|между|на|над|не|ни|о|об|обо|от|перед|по|под|при|про|с|со|у|через|и|а|но|или)(?= +\S)/giu;
+  const glue = value => value.replace(preposition, '$1$2\u0000')
+    .replace(/\u0000 +/g, '\u00a0')
+    .replace(/(из)-(за|под)(?=\u00a0)/giu, '$1\u2011$2');
   let pending = false;
+
+  function applyTypography(slide) {
+    for (const text of slide.querySelectorAll('.published-rich-text')) {
+      const nodes = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+      while (nodes.nextNode()) {
+        const node = nodes.currentNode;
+        const formatted = glue(node.data);
+        if (formatted !== node.data) node.data = formatted;
+      }
+    }
+  }
   function refresh() {
     pending = false;
     const slide = document.querySelector('.quiz-slide-visualizer');
+    if (slide) applyTypography(slide);
     const result = slide?.textContent.includes('Уровень ситуации');
     document.documentElement.classList.toggle('m1-quiz-result', Boolean(result));
 
