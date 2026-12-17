@@ -38,7 +38,7 @@
 
         const frame = document.createElement('iframe');
         frame.title = 'Тест «' + panel.button.textContent + '»';
-        frame.src = './interactions/m1-' + type + '-quiz/index.html?v=m1-larger-radio';
+        frame.src = './interactions/m1-' + type + '-quiz/index.html?v=m1-uniform-type';
         frame.allowFullscreen = true;
         panel.container.append(frame);
         if (landscapePhone.matches) frame.scrollIntoView({block: 'start'});
