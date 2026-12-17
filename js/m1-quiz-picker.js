@@ -5,6 +5,7 @@
     ['Игромания', 'gambling']
   ];
   const disclaimer = 'Эти тесты не ставят диагноз и не заменяют врача.';
+  const landscapePhone = matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 600px)');
   const groupClass = 'm1-quiz-picker';
 
   function mount() {
@@ -29,13 +30,18 @@
         const active = type === selected;
         panel.button.setAttribute('aria-expanded', String(active));
         panel.container.hidden = !active;
-        if (!active || panel.container.firstElementChild) continue;
+        if (!active) continue;
+        if (panel.container.firstElementChild) {
+          if (landscapePhone.matches) panel.container.firstElementChild.scrollIntoView({block: 'start'});
+          continue;
+        }
 
         const frame = document.createElement('iframe');
         frame.title = 'Тест «' + panel.button.textContent + '»';
-        frame.src = './interactions/m1-' + type + '-quiz/index.html?v=m1-readable';
+        frame.src = './interactions/m1-' + type + '-quiz/index.html?v=m1-fit';
         frame.allowFullscreen = true;
         panel.container.append(frame);
+        if (landscapePhone.matches) frame.scrollIntoView({block: 'start'});
       }
     }
 
@@ -56,6 +62,13 @@
     }
     paragraph.after(section);
   }
+
+  landscapePhone.addEventListener('change', event => {
+    if (!event.matches) return;
+    requestAnimationFrame(() => {
+      document.querySelector('.m1-quiz-picker [id]:not([hidden]) iframe')?.scrollIntoView({block: 'start'});
+    });
+  });
 
   let pending = false;
   new MutationObserver(() => {

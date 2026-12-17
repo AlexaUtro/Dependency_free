@@ -37,9 +37,47 @@
 .m1-quiz-picker iframe {
   display: block;
   width: 100%;
-  height: clamp(320px, 75vw, 680px);
+  scroll-margin-top: 52px;
   margin-top: 16px;
   border: 1px solid #dfe4e7;
   border-radius: 12px;
   box-sizing: border-box;
+}
+
+/* Size the player to its 16:9 stage and navigation bar. */
+.m1-quiz-picker [id^="m1-quiz-picker-"] {
+  container-type: inline-size;
+}
+
+.m1-quiz-picker iframe {
+  height: calc(56.25cqw + 68px);
+}
+
+@media (pointer: fine) and (min-width: 601px) {
+  .m1-quiz-picker [id^="m1-quiz-picker-"] {
+    overflow: clip;
+    margin-top: 16px;
+    border: 1px solid #dfe4e7;
+    border-radius: 12px;
+  }
+
+  .m1-quiz-picker iframe {
+    margin-block: -16px;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+@media (hover: none) and (pointer: coarse), (max-width: 600px) {
+  .m1-quiz-picker-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 600px) {
+  .m1-quiz-picker iframe,
+  ._uCXc-o iframe[src*="interactions/m1-"][src*="-quiz/"] {
+    height: calc(100dvh - 52px) !important;
+  }
 }
