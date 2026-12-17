@@ -4,3 +4,8 @@ html{-webkit-text-size-adjust:100%;line-height:1.15}body{margin-block:0;margin-i
 ._ajBEuR:has(img:is([src$="M1_alcohol_main.webp"], [src$="M1_drugs_main.webp"], [src$="M1_gambling_main.webp"])) {
   padding-block-start: 175%;
 }
+
+/* Give the module 1 diagnostic accordion more room on wide screens. */
+@media (min-width: 1024px) {
+  ._uCXc-o:has(iframe[src*="interactions/m1-"][src*="-quiz/"]) { max-width: 960px; }
+}
