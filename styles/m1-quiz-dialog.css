@@ -37,3 +37,42 @@ html body .message-box .window-button {
     pointer-events: auto;
   }
 }
+
+/* Keep the default answer background the same as the slide. */
+html body .choice-view_multiple-choice {
+  --qm-choice-background: transparent;
+}
+
+/* The results page does not need the navigation dividers. */
+html.m1-quiz-result :is(.smartphone-top-panel, .smartphone-control-panel) {
+  box-shadow: none;
+  border: 0;
+}
+
+html.m1-quiz-result .quiz-control-panel::before {
+  display: none;
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .quiz-tablet-skin .quiz-slide-visualizer.m1-wide-slide .player-shape-view:is(.player-shape-view_direction, .player-shape-view_content) {
+    left: var(--m1-slide-text-left) !important;
+    width: var(--m1-slide-text-width) !important;
+  }
+
+  .quiz-tablet-skin .m1-wide-slide .quiz-slide-visualizer__content {
+    width: 100% !important;
+  }
+
+  .quiz-tablet-skin .m1-wide-slide .player-shape-view_direction .published-rich-text {
+    left: 0 !important;
+    width: 100% !important;
+  }
+
+  html.m1-quiz-result .smartphone-top-panel {
+    background: transparent;
+  }
+}
+
+html.m1-quiz-result :is(.quiz-slide-visualizer__topBorder, .quiz-slide-visualizer__bottomBorder) {
+  border: 0;
+}
