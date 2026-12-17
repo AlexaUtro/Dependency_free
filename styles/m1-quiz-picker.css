@@ -1,0 +1,45 @@
+/* Module 1 diagnosis buttons and the selected embedded quiz. */
+.m1-quiz-picker {
+  width: min(100%, 960px);
+  margin: 20px auto 24px;
+}
+
+.m1-quiz-picker-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.m1-quiz-picker-controls button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid #0a466e;
+  border-radius: 12px;
+  color: #0a466e;
+  background: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.m1-quiz-picker-controls button[aria-expanded="true"],
+.m1-quiz-picker-controls button:hover {
+  color: #fff;
+  background: #0a466e;
+}
+
+.m1-quiz-picker-controls button:focus-visible {
+  outline: 2px solid #0a466e;
+  outline-offset: 3px;
+}
+
+.m1-quiz-picker iframe {
+  display: block;
+  width: 100%;
+  height: clamp(320px, 75vw, 680px);
+  margin-top: 16px;
+  border: 1px solid #dfe4e7;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
