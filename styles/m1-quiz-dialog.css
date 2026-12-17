@@ -54,6 +54,11 @@ html.m1-quiz-result .quiz-control-panel::before {
 }
 
 @media (orientation: landscape) and (max-height: 600px) {
+  /* The widened text extends beyond the original 16:9 slide mask. */
+  .quiz-tablet-skin .m1-wide-slide .slide-layout {
+    overflow: visible;
+  }
+
   .quiz-tablet-skin .quiz-slide-visualizer.m1-wide-slide .player-shape-view:is(.player-shape-view_direction, .player-shape-view_content) {
     left: var(--m1-slide-text-left) !important;
     width: var(--m1-slide-text-width) !important;
