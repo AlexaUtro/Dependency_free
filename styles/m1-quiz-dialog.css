@@ -109,3 +109,46 @@ html.m1-quiz-result .quiz-control-panel::before {
 html.m1-quiz-result :is(.quiz-slide-visualizer__topBorder, .quiz-slide-visualizer__bottomBorder) {
   border: 0;
 }
+
+/* Match the radio diameter to the answer type and leave room after it. */
+.choice-view_multiple-choice .choice-view__active-element-container {
+  --m1-radio-size: var(--m1-answer-font, 36px);
+  width: var(--m1-radio-size);
+  padding-inline-end: calc(12px + var(--m1-radio-size) * 0.35);
+}
+
+.choice-view_multiple-choice .choice-view__active-element_radio-button,
+.choice-view_multiple-choice .choice-view__active-element_radio-button .outline-border {
+  width: var(--m1-radio-size);
+  height: var(--m1-radio-size);
+}
+
+.choice-view_multiple-choice .choice-view__active-element_radio-button .inline-border {
+  inset: 25%;
+}
+
+/* Align the score and feedback as one result column. */
+.m1-result-score-source {
+  visibility: hidden !important;
+}
+
+.m1-result-summary .player-shape-view_direction {
+  top: var(--m1-result-top) !important;
+}
+
+.m1-result-summary .m1-result-score {
+  text-align: left;
+  font: 36px/1.3 var(--font-family, Roboto, Arial, sans-serif);
+  margin: 0 0 0.4em;
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .quiz-tablet-skin .m1-wide-slide.m1-result-summary .player-shape-view_direction {
+    top: 24px !important;
+  }
+
+  .quiz-tablet-skin .m1-wide-slide.m1-result-summary .published-rich-text :is(p, span) {
+    font-size: var(--m1-result-font) !important;
+    line-height: 1.25 !important;
+  }
+}

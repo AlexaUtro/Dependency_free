@@ -42,11 +42,45 @@
     }
   }
 
+  function formatResult(slide) {
+    const title = slide.querySelector('.player-shape-view_direction .published-rich-text');
+    if (!title || !title.textContent.includes('Уровень ситуации')) return null;
+    if (title.querySelector('.m1-result-score')) return title;
+
+    const fields = [...slide.querySelectorAll('.player-shape-view:not(.player-shape-view_direction) .published-rich-text')];
+    const label = fields.find(field => field.textContent.trim() === 'Вы набрали:');
+    const score = fields.find(field => /^\d+\s+из\s+\d+/u.test(field.textContent.trim()));
+    if (!label || !score) return title;
+    const labelShape = label.closest('.player-shape-view');
+    slide.style.setProperty('--m1-result-top', labelShape.style.top);
+    const row = document.createElement('p');
+    row.className = 'm1-result-score';
+    const value = document.createElement('strong');
+    value.textContent = score.textContent.trim();
+    row.append(label.textContent.trim() + ' ', value);
+    title.prepend(row);
+    labelShape.classList.add('m1-result-score-source');
+    score.closest('.player-shape-view').classList.add('m1-result-score-source');
+    slide.classList.add('m1-result-summary');
+    return title;
+  }
+
+  function fitResult(slide, title, scale) {
+    if (!title) return;
+    const stage = slide.getBoundingClientRect();
+    const target = Math.min(20, Math.max(15, stage.height * 0.095));
+    for (let size = target; size >= 10; size -= 0.5) {
+      slide.style.setProperty('--m1-result-font', (size / scale) + 'px');
+      if (title.getBoundingClientRect().bottom <= stage.bottom - 5) break;
+    }
+  }
+
   function refresh() {
     pending = false;
     const slide = document.querySelector('.quiz-slide-visualizer');
-    if (slide) applyTypography(slide);
     const result = slide?.textContent.includes('Уровень ситуации');
+    const summary = result ? formatResult(slide) : null;
+    if (slide) applyTypography(slide);
     document.documentElement.classList.toggle('m1-quiz-result', Boolean(result));
 
     const skin = slide?.closest('.quiz-tablet-skin');
@@ -61,7 +95,10 @@
     slide.style.setProperty('--m1-slide-text-width', ((bounds.width - 2 * gutter) / scale) + 'px');
     slide.classList.add('m1-wide-slide');
     if (!result) fitQuestion(slide, scale);
-    else slide.classList.remove('m1-fit-question');
+    else {
+      slide.classList.remove('m1-fit-question');
+      fitResult(slide, summary, scale);
+    }
   }
 
   function schedule() {
