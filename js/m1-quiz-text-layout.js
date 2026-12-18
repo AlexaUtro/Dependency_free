@@ -32,10 +32,17 @@
 
     const viewport = slide.closest('.quiz-tablet-skin').getBoundingClientRect();
     const availableHeight = slide.offsetHeight * scale;
-    const answerSize = Math.min(19, availableHeight * 0.071, viewport.width * 0.027);
+    const answerSize = Math.min(21, availableHeight * 0.076, viewport.width * 0.030);
     slide.style.setProperty('--m1-answer-font', (answerSize / scale) + 'px');
     slide.style.setProperty('--m1-question-font', ((answerSize + 2) / scale) + 'px');
     slide.style.setProperty('--m1-answers-top', (title.offsetHeight + 50) + 'px');
+    slide.style.setProperty('--m1-answer-gap', '0px');
+    const rows = [...answers.querySelectorAll('.choice-view')];
+    const last = rows.at(-1);
+    if (!last || rows.length < 2) return;
+    const freeSpace = slide.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom - 10;
+    const gap = Math.max(0, Math.min(12, freeSpace / (rows.length - 1)));
+    slide.style.setProperty('--m1-answer-gap', (gap / scale) + 'px');
   }
 
   function formatResult(slide) {
@@ -64,10 +71,14 @@
   function fitResult(slide, title, scale) {
     if (!title) return;
     const stage = slide.getBoundingClientRect();
-    const target = Math.min(20, Math.max(15, stage.height * 0.095));
+    const skin = slide.closest('.quiz-tablet-skin');
+    const controls = skin.querySelector('.smartphone-control-panel');
+    const hasVisibleButtons = [...(controls?.querySelectorAll('button') || [])].some(button => button.getClientRects().length);
+    const bottom = hasVisibleButtons ? stage.bottom : skin.getBoundingClientRect().bottom;
+    const target = Math.min(23, Math.max(15, (bottom - stage.top) * 0.105));
     for (let size = target; size >= 10; size -= 0.5) {
       slide.style.setProperty('--m1-result-font', (size / scale) + 'px');
-      if (title.getBoundingClientRect().bottom <= stage.bottom - 5) break;
+      if (title.getBoundingClientRect().bottom <= bottom - 10) break;
     }
   }
 
