@@ -52,14 +52,15 @@
 
     const fields = [...slide.querySelectorAll('.player-shape-view:not(.player-shape-view_direction) .published-rich-text')];
     const label = fields.find(field => field.textContent.trim() === 'Вы набрали:');
-    const score = fields.find(field => /^\d+\s+из\s+\d+/u.test(field.textContent.trim()));
+    const scoreText = field => field.textContent.replace(/[\u200b\ufeff]/g, '').trim();
+    const score = fields.find(field => /^\d+\s+из\s+\d+/u.test(scoreText(field)));
     if (!label || !score) return title;
     const labelShape = label.closest('.player-shape-view');
     slide.style.setProperty('--m1-result-top', labelShape.style.top);
     const row = document.createElement('p');
     row.className = 'm1-result-score';
     const value = document.createElement('strong');
-    value.textContent = score.textContent.trim();
+    value.textContent = scoreText(score).replace(/\s+/g, ' ');
     row.append(label.textContent.trim() + ' ', value);
     title.prepend(row);
     labelShape.classList.add('m1-result-score-source');
