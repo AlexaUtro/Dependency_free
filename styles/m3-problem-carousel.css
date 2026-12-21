@@ -39,8 +39,22 @@
 }
 
 @media (orientation: landscape) and (pointer: coarse) and (max-height: 600px) {
+  .m3-problem-carousel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 12px;
+    scroll-margin-block: 48px 8px;
+  }
+
   .m3-problem-carousel img {
-    width: min(100%, calc((100dvh - 100px) * 16 / 9));
-    margin-inline: auto;
+    width: min(100%, calc((100dvh - 56px) * 16 / 9));
+    justify-self: center;
+  }
+
+  .m3-problem-carousel-controls {
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 0;
   }
 }

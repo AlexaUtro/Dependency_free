@@ -28,6 +28,7 @@
     const currentSlide = document.createElement('span');
     currentSlide.setAttribute('aria-live', 'polite');
 
+    const landscapePhone = matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 600px)');
     let index = 0;
     function show(offset) {
       index = (index + offset + slides.length) % slides.length;
@@ -36,6 +37,7 @@
       image.src = './data/islru-10281117/' + file;
       currentSlide.textContent = (index + 1) + ' из\u00a0' + slides.length;
       currentSlide.setAttribute('aria-label', currentSlide.textContent + '. ' + description);
+      if (offset && landscapePhone.matches) carousel.scrollIntoView({block: 'nearest'});
     }
 
     function button(symbol, label, offset) {
