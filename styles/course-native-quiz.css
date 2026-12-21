@@ -6,12 +6,13 @@
 }
 
 .course-native-quiz {
+  --quiz-text-size: var(--default-primary-text-font-size, 18px);
   color: #000;
   border: 1px solid #dfe4e7;
   border-radius: 12px;
   padding: clamp(14px, 3vw, 28px);
   margin-block: 24px;
-  font: clamp(16px, 2.1vw, 22px)/1.45 Roboto, Arial, sans-serif;
+  font: var(--quiz-text-size)/1.45 Roboto, Arial, sans-serif;
 }
 
 .course-native-quiz fieldset {
@@ -22,17 +23,18 @@
 }
 
 .course-native-quiz :is(legend, h3) {
-  font: 600 clamp(17px, 2.15vw, 24px)/1.35 "Course Quiz Unbounded", Roboto, sans-serif;
+  font: 600 calc(var(--quiz-text-size) + 1px)/1.35 "Course Quiz Unbounded", Roboto, sans-serif;
   padding: 0;
   margin: 0 0 12px;
 }
 
 .course-native-quiz h3 {
+  font-size: calc(var(--quiz-text-size) + 2px);
   color: #0a466e;
 }
 
 .course-native-quiz h4 {
-  font: 600 0.9em/1.4 "Course Quiz Unbounded", Roboto, sans-serif;
+  font: 600 calc(var(--quiz-text-size) + 1px)/1.4 "Course Quiz Unbounded", Roboto, sans-serif;
   margin: 14px 0 4px;
 }
 
