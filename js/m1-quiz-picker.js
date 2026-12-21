@@ -17,6 +17,12 @@
     );
     if (!paragraph) return;
 
+    const rotationHint = [...editor.querySelectorAll('p')].find(element =>
+      element.textContent.replace(/\s+/g, ' ').trim().startsWith('При просмотре на мобильном разверните устройство') &&
+      (element.compareDocumentPosition(paragraph) & Node.DOCUMENT_POSITION_FOLLOWING)
+    );
+    (rotationHint?.closest('._VmdK0X') || rotationHint)?.classList.add('m1-quiz-mobile-hint');
+
     const section = document.createElement('section');
     section.className = groupClass;
     section.setAttribute('aria-label', 'Выбор теста диагностики');

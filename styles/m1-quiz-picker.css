@@ -90,3 +90,10 @@
   max-width: var(--inner-max-width, 720px);
   margin-inline: auto;
 }
+
+/* The rotation hint belongs to the phone layout. */
+@media not ((pointer: coarse) and ((max-width: 600px) or ((orientation: landscape) and (max-height: 600px)))) {
+  .player-rich-text-editor .m1-quiz-mobile-hint {
+    display: none;
+  }
+}
