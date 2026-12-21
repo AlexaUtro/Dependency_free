@@ -19,17 +19,14 @@
     }
   }
 
-  window.addEventListener('message', event => {
-    if (event.origin !== location.origin || event.data !== 'm1-quiz-completed') return;
-    const frames = document.querySelectorAll('.' + groupClass + ' iframe');
-    if (![...frames].some(frame => frame.contentWindow === event.source)) return;
+  function recordCompletion() {
     completed = true;
     try {
       localStorage.setItem(completionKey, 'true');
     } catch {
       // The current visit can still continue when browser storage is blocked.
     }
-  });
+  }
 
   document.addEventListener('click', event => {
     if (!event.target.closest(continueButton) || hasCompletedQuiz()) return;
@@ -78,17 +75,18 @@
         panel.button.setAttribute('aria-expanded', String(active));
         panel.container.hidden = !active;
         if (!active) continue;
-        if (panel.container.firstElementChild) {
-          if (landscapePhone.matches) panel.container.firstElementChild.scrollIntoView({block: 'start'});
-          continue;
+        if (!panel.container.firstElementChild) {
+          const quiz = window.courseNativeQuiz.create({
+            ...window.m1QuizData[type],
+            key: 'Dependency_free:m1-quiz:' + type + ':v1',
+            label: 'Тест «' + panel.button.textContent + '»',
+            className: 'm1-native-quiz',
+            onComplete: recordCompletion
+          });
+          panel.container.append(quiz.section);
+          if (quiz.isComplete()) recordCompletion();
         }
-
-        const frame = document.createElement('iframe');
-        frame.title = 'Тест «' + panel.button.textContent + '»';
-        frame.src = './interactions/m1-' + type + '-quiz/index.html?v=m1-required-test';
-        frame.allowFullscreen = true;
-        panel.container.append(frame);
-        if (landscapePhone.matches) frame.scrollIntoView({block: 'start'});
+        if (landscapePhone.matches) panel.container.firstElementChild.scrollIntoView({block: 'start'});
       }
     }
 
@@ -113,7 +111,7 @@
   landscapePhone.addEventListener('change', event => {
     if (!event.matches) return;
     requestAnimationFrame(() => {
-      document.querySelector('.m1-quiz-picker [id]:not([hidden]) iframe')?.scrollIntoView({block: 'start'});
+      document.querySelector('.m1-quiz-picker [id^="m1-quiz-picker-"]:not([hidden]) .m1-native-quiz')?.scrollIntoView({block: 'start'});
     });
   });
 

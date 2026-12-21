@@ -155,7 +155,7 @@
 }
 
 @media (orientation: portrait) and (pointer: coarse) and (max-width: 600px) {
-  .m3-native-quiz {
+  .course-native-quiz {
     display: none;
   }
 
@@ -168,7 +168,7 @@
 }
 
 @media (orientation: landscape) and (pointer: coarse) and (max-height: 600px) {
-  .m3-native-quiz {
+  .course-native-quiz {
     --quiz-text-size: clamp(13px, 4.7dvh, 16px);
     display: flex;
     flex-direction: column;
@@ -179,38 +179,38 @@
     line-height: 1.25;
   }
 
-  .m3-native-quiz-question {
+  .course-native-quiz-question {
     min-block-size: 0;
     overflow-y: auto;
   }
 
-  .m3-native-quiz:not(:has(.course-native-quiz-nav)) {
+  .course-native-quiz:not(:has(.course-native-quiz-nav)) {
     display: block;
     overflow-y: auto;
   }
 
-  .m3-native-quiz :is(legend, h3) {
+  .course-native-quiz :is(legend, h3) {
     line-height: 1.2;
     margin-block-end: 6px;
   }
 
-  .m3-native-quiz h4 {
+  .course-native-quiz h4 {
     margin-block-start: 8px;
   }
 
-  .m3-native-quiz .course-native-quiz-choice {
+  .course-native-quiz .course-native-quiz-choice {
     gap: 10px;
     min-height: 32px;
     padding: 4px 6px;
   }
 
-  .m3-native-quiz .course-native-quiz-nav {
+  .course-native-quiz .course-native-quiz-nav {
     flex-shrink: 0;
     margin-top: 6px;
     padding-top: 5px;
   }
 
-  .m3-native-quiz .course-native-quiz-nav button {
+  .course-native-quiz .course-native-quiz-nav button {
     min-height: 36px;
   }
 }
