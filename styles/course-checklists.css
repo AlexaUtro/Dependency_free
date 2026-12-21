@@ -1,0 +1,35 @@
+.course-checklist-label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.course-checklist-check {
+  inline-size: 1em;
+  block-size: 1em;
+  margin: 0;
+  font: inherit;
+  accent-color: #0a466e;
+  cursor: pointer;
+}
+
+.course-checklist-check:focus-visible {
+  outline: 2px solid #0a466e;
+  outline-offset: 3px;
+}
+
+.course-checklist-summary {
+  margin-block: 32px;
+  padding-block: 20px;
+  border-block: 1px solid #0a466e;
+}
+
+.course-checklist-summary :is(h2, h3, ul, p) {
+  margin-block: 0 12px;
+}
+
+.course-checklist-summary li + li {
+  margin-block-start: 8px;
+}
