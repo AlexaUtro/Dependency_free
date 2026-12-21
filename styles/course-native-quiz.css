@@ -8,6 +8,7 @@
 .course-native-quiz {
   --quiz-text-size: var(--default-primary-text-font-size, 18px);
   color: #000;
+  background-color: rgb(10 70 110 / 10%);
   border: 1px solid #dfe4e7;
   border-radius: 12px;
   padding: clamp(14px, 3vw, 28px);
