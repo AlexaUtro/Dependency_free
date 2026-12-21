@@ -56,7 +56,8 @@
       const total = questions.reduce((sum, question, i) => sum + question.answers[answers[i]].points, 0);
       const maximum = questions.reduce((sum, question) => sum + Math.max(...question.answers.map(answer => answer.points)), 0);
       const result = results.find(level => total >= level.min);
-      const score = make('p', 'Вы набрали: ' + total + ' из\u00a0' + maximum + ' баллов');
+      const score = make('p', 'Вы набрали: ');
+      score.append(make('strong', total + ' из\u00a0' + maximum + ' баллов'));
       const heading = make('h3', result.paragraphs[0]);
       section.append(score, heading);
       for (const [i, text] of result.paragraphs.slice(1).entries()) section.append(make(i % 2 ? 'p' : 'h4', text));
@@ -80,7 +81,7 @@
       next.setAttribute('aria-label', label);
       next.replaceChildren(make('span', label, showResult ? '' : 'course-native-quiz-next-text'));
       if (!showResult) {
-        const arrow = make('span', '→', 'course-native-quiz-next-arrow');
+        const arrow = make('span', '', 'course-native-quiz-chevron course-native-quiz-next-arrow');
         arrow.setAttribute('aria-hidden', 'true');
         next.append(arrow);
       }
@@ -101,8 +102,11 @@
     }
 
     const nav = make('div', '', 'course-native-quiz-nav');
-    const count = make('span', 'Вопрос ' + (current + 1) + ' из\u00a0' + questions.length);
-    const back = make('button', '←', 'course-native-quiz-back');
+    const count = make('span', 'Вопрос ' + (current + 1) + ' из\u00a0' + questions.length, 'course-native-quiz-counter');
+    const back = make('button', '', 'course-native-quiz-back');
+    const backIcon = make('span', '', 'course-native-quiz-chevron');
+    backIcon.setAttribute('aria-hidden', 'true');
+    back.append(backIcon);
     back.type = 'button';
     back.setAttribute('aria-label', 'Предыдущий вопрос');
     back.disabled = current === 0;
