@@ -1,0 +1,16 @@
+/* Align the course player's list markers with the first line of each item. */
+.player-rich-text-editor ._ZMwAxm._nKsTNC::before {
+  inset-block-start: calc((1lh - 8px) / 2);
+}
+
+.player-rich-text-editor ._ZMwAxm:is(._nKsTNC, ._0tzo-L)::before {
+  font-size: var(--default-primary-text-font-size);
+  line-height: var(--default-primary-text-line-height);
+}
+
+@media (max-width: 739px) {
+  .player-rich-text-editor ._ZMwAxm:is(._nKsTNC, ._0tzo-L)::before {
+    font-size: 16px;
+    line-height: 1.68;
+  }
+}
