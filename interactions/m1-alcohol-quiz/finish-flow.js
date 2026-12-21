@@ -11,7 +11,10 @@
     const finalQuestion = /Вопрос\s+5\s+из\s+5/i.test(questionNumber);
     const next = controls.querySelector('button.m1-alcohol-result-button, button[class*="_next"]') ||
       [...controls.querySelectorAll('button')].find(button => button.textContent.trim() === 'Далее');
-    const answered = Boolean(frame?.querySelector('.choice-view__choice-container[aria-checked="true"]'));
+    const question = frame?.querySelector('.quiz-slide-visualizer');
+    const answered = Boolean(question?.querySelector('.choice-view__choice-container[aria-checked="true"]'));
+    const awaitingAnswer = Boolean(question?.querySelector('.choice-view') && !answered);
+    next?.classList.toggle('m1-quiz-awaiting-answer', awaitingAnswer);
     const showResultButton = finalQuestion && answered;
     if (next && showResultButton && !next.querySelector('.m1-alcohol-result-label')) {
       const label = document.createElement('span');
