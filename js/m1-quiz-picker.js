@@ -60,7 +60,7 @@
       controls.append(button);
       section.append(container);
     }
-    paragraph.after(section);
+    paragraph.before(section);
   }
 
   landscapePhone.addEventListener('change', event => {
