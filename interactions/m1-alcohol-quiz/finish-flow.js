@@ -13,7 +13,6 @@
       [...controls.querySelectorAll('button')].find(button => button.textContent.trim() === 'Далее');
     const answered = Boolean(frame?.querySelector('.choice-view__choice-container[aria-checked="true"]'));
     const showResultButton = finalQuestion && answered;
-    next?.classList.toggle('m1-alcohol-awaiting-answer', finalQuestion && !answered);
     if (next && showResultButton && !next.querySelector('.m1-alcohol-result-label')) {
       const label = document.createElement('span');
       label.className = 'm1-alcohol-result-label';
