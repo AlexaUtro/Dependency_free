@@ -146,3 +146,20 @@
     margin-inline-end: auto;
   }
 }
+
+.m3-quiz-rotation-hint {
+  display: none;
+}
+
+@media (orientation: portrait) and (pointer: coarse) and (max-width: 600px) {
+  .m3-native-quiz {
+    display: none;
+  }
+
+  .m3-quiz-rotation-hint {
+    display: block;
+    margin-block: 16px 24px;
+    color: #59636f;
+    font: italic 16px/1.45 Roboto, Arial, sans-serif;
+  }
+}

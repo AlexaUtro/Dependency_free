@@ -136,7 +136,8 @@
     if (!anchor || anchor.parentElement.querySelector('.m3-native-quiz')) return;
     const section = make('section', '', 'course-native-quiz m3-native-quiz');
     section.setAttribute('aria-label', 'Диагностика признаков зависимости');
-    anchor.after(section);
+    const hint = make('p', 'Чтобы пройти тест, поверните телефон в\u00a0горизонтальное положение.', 'm3-quiz-rotation-hint');
+    anchor.after(hint, section);
     render(section);
   }
 
