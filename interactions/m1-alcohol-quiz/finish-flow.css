@@ -1,16 +1,21 @@
-html.m1-alcohol-last-question :is(.smartphone-control-panel, .quiz-control-panel) button[aria-label="Показать результат"] {
+html button.m1-alcohol-result-button {
   width: auto;
+  min-width: 116px;
+  flex-shrink: 0;
   padding-inline: 12px;
   font-size: 0;
 }
 
-html.m1-alcohol-last-question :is(.smartphone-control-panel, .quiz-control-panel) button[aria-label="Показать результат"] > * {
+html button.m1-alcohol-result-button > :not(.m1-alcohol-result-label) {
   display: none;
 }
 
-html.m1-alcohol-last-question :is(.smartphone-control-panel, .quiz-control-panel) button[aria-label="Показать результат"]::after {
-  content: "Показать результат";
+html button.m1-alcohol-result-button > .m1-alcohol-result-label {
+  display: inline-block;
+  color: inherit;
   font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .m1-alcohol-retake {
