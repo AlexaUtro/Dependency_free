@@ -1,0 +1,118 @@
+.course-native-quiz {
+  color: #323537;
+  border: 1px solid #dfe4e7;
+  border-radius: 12px;
+  padding: clamp(14px, 3vw, 28px);
+  margin-block: 24px;
+  font: 16px/1.45 Roboto, Arial, sans-serif;
+}
+
+.course-native-quiz fieldset {
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+  border: 0;
+}
+
+.course-native-quiz :is(legend, h3) {
+  font-size: 1.25em;
+  font-weight: 700;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.course-native-quiz h4 {
+  font-weight: 700;
+  margin: 14px 0 4px;
+}
+
+.course-native-quiz p {
+  margin: 0 0 10px;
+}
+
+.course-native-quiz-choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.course-native-quiz-choice:has(input:checked) {
+  background: #d3e0e9;
+}
+
+.course-native-quiz-choice input {
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: 1em;
+  block-size: 1em;
+  margin: 0.2em 0 0;
+  font: inherit;
+  border: 1px solid #0a466e;
+  border-radius: 50%;
+  background: #eef0f2;
+}
+
+.course-native-quiz-choice input:checked {
+  border-color: #fff;
+  background: #0a466e;
+}
+
+.course-native-quiz-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #dfe4e7;
+}
+
+.course-native-quiz-nav span {
+  margin-inline-end: auto;
+}
+
+.course-native-quiz-nav button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #0a466e;
+  border-radius: 8px;
+  background: #0a466e;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.course-native-quiz-nav .course-native-quiz-back {
+  background: #fff;
+  color: #0a466e;
+}
+
+.course-native-quiz-nav button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.course-native-quiz :is(button,input):focus-visible {
+  outline: 2px solid #0a466e;
+  outline-offset: 3px;
+}
+
+.course-native-quiz-next-arrow {
+  display: none;
+}
+
+@media (pointer: coarse), (max-width: 600px) {
+  .course-native-quiz-next-text {
+    display: none;
+  }
+
+  .course-native-quiz-next-arrow {
+    display: inline;
+  }
+}
