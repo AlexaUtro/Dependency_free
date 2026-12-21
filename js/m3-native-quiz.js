@@ -63,7 +63,7 @@
       for (const [i, text] of result.paragraphs.slice(1).entries()) section.append(make(i % 2 ? 'p' : 'h4', text));
       if (focus) {
         heading.tabIndex = -1;
-        heading.focus();
+        focusScreen(section, heading);
       }
       return;
     }
@@ -127,8 +127,20 @@
     });
     updateNext();
     nav.append(count, back, next);
-    section.append(group, nav);
-    if (focus) title.focus();
+    const content = make('div', '', 'm3-native-quiz-question');
+    content.append(group);
+    section.append(content, nav);
+    if (focus) focusScreen(section, title);
+  }
+
+  function focusScreen(section, heading) {
+    if (!matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 600px)').matches) {
+      heading.focus();
+      return;
+    }
+    section.scrollTop = 0;
+    heading.focus({preventScroll: true});
+    section.scrollIntoView({block: 'nearest'});
   }
 
   function mount() {
