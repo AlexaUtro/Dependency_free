@@ -150,7 +150,7 @@
   }
 }
 
-.m3-quiz-rotation-hint {
+:is(.m3-quiz-rotation-hint, .course-native-quiz-rotation-hint) {
   display: none;
 }
 
@@ -159,7 +159,7 @@
     display: none;
   }
 
-  .m3-quiz-rotation-hint {
+  :is(.m3-quiz-rotation-hint, .course-native-quiz-rotation-hint) {
     display: block;
     margin-block: 16px 24px;
     color: #59636f;
@@ -215,15 +215,16 @@
   }
 }
 
-/* Match the space above the module 3 quiz at its checklist button. */
-.m3-native-quiz {
+/* Match the space above each quiz at its checklist button. */
+:is(.m2-native-quiz, .m3-native-quiz) {
   margin-block-end: 0;
 }
 
-._uCXc-o:has(.m3-native-quiz) {
+._uCXc-o:has(.m2-native-quiz, .m3-native-quiz) {
   padding-bottom: 0 !important;
 }
 
-._uCXc-o:has(button[data-focus-block-key="beb89aeb-db82-4739-9a9d-343d51bd264d"]) {
+._uCXc-o:has(button[data-focus-block-key="594accb6-d2a0-4272-88c0-1516cfc4df1d"],
+  button[data-focus-block-key="beb89aeb-db82-4739-9a9d-343d51bd264d"]) {
   padding-top: 24px !important;
 }
