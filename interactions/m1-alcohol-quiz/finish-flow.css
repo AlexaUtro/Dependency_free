@@ -1,0 +1,32 @@
+html.m1-alcohol-last-question :is(.smartphone-control-panel, .quiz-control-panel) button[aria-label="Показать результат"] {
+  width: auto;
+  padding-inline: 12px;
+  font-size: 0;
+}
+
+html.m1-alcohol-last-question :is(.smartphone-control-panel, .quiz-control-panel) button[aria-label="Показать результат"] > * {
+  display: none;
+}
+
+html.m1-alcohol-last-question :is(.smartphone-control-panel, .quiz-control-panel) button[aria-label="Показать результат"]::after {
+  content: "Показать результат";
+  font-size: 14px;
+}
+
+.m1-alcohol-retake {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: #0a466e;
+  font: 600 14px/1.2 Roboto, Arial, sans-serif;
+  cursor: pointer;
+}
+
+body > .m1-alcohol-retake {
+  position: fixed;
+  z-index: 1;
+  bottom: 30px;
+  left: 32px;
+}
