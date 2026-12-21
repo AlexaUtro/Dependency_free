@@ -12,7 +12,16 @@
     if (!dialog.open) dialog.showModal();
   });
 
+  let reportedCompletion = false;
   function refresh() {
+    if (!reportedCompletion && parent !== window) {
+      const result = [...document.querySelectorAll('.quiz-slide-visualizer .published-rich-text')]
+        .find(text => text.getClientRects().length && text.textContent.includes('Уровень ситуации'));
+      if (result) {
+        reportedCompletion = true;
+        parent.postMessage('m1-quiz-completed', location.origin);
+      }
+    }
     const controls = document.querySelector('.smartphone-control-panel, .quiz-control-panel');
     if (!controls) return;
     const finish = [...controls.querySelectorAll('.quiz-control-panel__container_left button')]
