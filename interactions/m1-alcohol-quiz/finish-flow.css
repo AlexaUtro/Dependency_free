@@ -25,3 +25,7 @@ html button.m1-alcohol-result-button > .m1-alcohol-result-label {
 html button.m1-alcohol-awaiting-answer {
   visibility: hidden;
 }
+
+html .quiz-control-panel button.m1-quiz-hide-finish {
+  display: none;
+}

@@ -3,6 +3,9 @@
   function refresh() {
     const controls = document.querySelector('.smartphone-control-panel, .quiz-control-panel');
     if (!controls) return;
+    const finish = [...controls.querySelectorAll('.quiz-control-panel__container_left button')]
+      .find(button => button.textContent.trim() === 'Завершить');
+    finish?.classList.add('m1-quiz-hide-finish');
     const frame = controls.closest('.quiz-tablet-skin, .main-container');
     const questionNumber = frame?.querySelector('.smartphone-top-panel__title')?.textContent || controls.textContent;
     const finalQuestion = /Вопрос\s+5\s+из\s+5/i.test(questionNumber);
