@@ -1,7 +1,7 @@
 /* Module 1 diagnosis buttons and the selected embedded quiz. */
 .m1-quiz-picker {
   width: min(100%, 960px);
-  margin: 20px auto 24px;
+  margin: 0 auto 24px;
 }
 
 .m1-quiz-picker-controls {
