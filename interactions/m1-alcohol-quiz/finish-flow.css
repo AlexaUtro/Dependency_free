@@ -30,3 +30,21 @@ html button.m1-quiz-awaiting-answer {
   opacity: 0.55;
   cursor: default;
 }
+
+.m1-quiz-answer-notice:not(:empty) {
+  position: fixed;
+  z-index: 20;
+  inset-inline: 16px;
+  inset-block-end: 72px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #0a466e;
+  color: #fff;
+  text-align: center;
+  font: 14px/1.35 Roboto, Arial, sans-serif;
+  pointer-events: none;
+}
