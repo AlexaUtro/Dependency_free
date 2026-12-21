@@ -1,8 +1,8 @@
-.m3-problem-carousel {
+.course-slide-carousel {
   margin-block: 12px 24px;
 }
 
-.m3-problem-carousel img {
+.course-slide-carousel img {
   display: block;
   width: 100%;
   height: auto;
@@ -11,7 +11,7 @@
   border-radius: 12px;
 }
 
-.m3-problem-carousel-controls {
+.course-slide-carousel-controls {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -21,7 +21,7 @@
   font: 14px/1.2 Roboto, Arial, sans-serif;
 }
 
-.m3-problem-carousel-controls button {
+.course-slide-carousel-controls button {
   width: 44px;
   height: 44px;
   padding: 0;
@@ -33,13 +33,13 @@
   cursor: pointer;
 }
 
-.m3-problem-carousel-controls button:focus-visible {
+.course-slide-carousel-controls button:focus-visible {
   outline: 2px solid #0a466e;
   outline-offset: 3px;
 }
 
 @media (orientation: landscape) and (pointer: coarse) and (max-height: 600px) {
-  .m3-problem-carousel {
+  .course-slide-carousel {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 44px;
     width: min(100%, calc((100dvh - 28px) * 16 / 9 + 56px));
@@ -49,7 +49,7 @@
     scroll-margin-block: 20px 8px;
   }
 
-  .m3-problem-carousel-controls {
+  .course-slide-carousel-controls {
     flex-direction: column;
     gap: 6px;
     margin-top: 0;

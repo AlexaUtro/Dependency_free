@@ -1,21 +1,31 @@
-/* Replace the unavailable module 3 embed with three locally hosted slides. */
+/* Locally hosted slide carousels for the course. */
 (() => {
-  const hintSelector = 'p[data-key="e5632718-782c-4bf5-9134-c960a41ff29d"]';
-  const slides = [
-    ['M3_01_husband.webp', 'Муж Марины'],
-    ['M3_02_son.webp', 'Сын Марины'],
-    ['M3_03_brother.webp', 'Брат Марины']
-  ];
+  const carousels = [{
+    hintKey: 'e5632718-782c-4bf5-9134-c960a41ff29d',
+    label: 'Истории семьи Марины',
+    slides: [
+      ['M3_01_husband.webp', 'Муж Марины'],
+      ['M3_02_son.webp', 'Сын Марины'],
+      ['M3_03_brother.webp', 'Брат Марины']
+    ]
+  }, {
+    hintKey: '720fcf3b-ae47-4388-b32b-4fb7fa8a5352',
+    label: 'Кризис в семье Марины',
+    slides: [
+      ['M4_01_signs.webp', 'Признаки'],
+      ['M4_02_proofs.webp', 'Доказательства'],
+      ['M4_03_action.webp', 'Действия']
+    ]
+  }];
   let pending = false;
 
-  function mount() {
-    pending = false;
-    const hint = document.querySelector(hintSelector);
-    if (!hint || hint.nextElementSibling?.matches('.m3-problem-carousel')) return;
+  function mountCarousel({hintKey, label, slides}) {
+    const hint = document.querySelector('p[data-key="' + hintKey + '"]');
+    if (!hint || hint.nextElementSibling?.matches('.course-slide-carousel')) return;
 
     const carousel = document.createElement('section');
-    carousel.className = 'm3-problem-carousel';
-    carousel.setAttribute('aria-label', 'Истории семьи Марины');
+    carousel.className = 'course-slide-carousel';
+    carousel.setAttribute('aria-label', label);
 
     const image = document.createElement('img');
     image.width = 1440;
@@ -24,7 +34,7 @@
     image.decoding = 'async';
 
     const controls = document.createElement('div');
-    controls.className = 'm3-problem-carousel-controls';
+    controls.className = 'course-slide-carousel-controls';
     const currentSlide = document.createElement('span');
     currentSlide.setAttribute('aria-live', 'polite');
 
@@ -59,6 +69,11 @@
     show(0);
     carousel.append(image, controls);
     hint.after(carousel);
+  }
+
+  function mount() {
+    pending = false;
+    carousels.forEach(mountCarousel);
   }
 
   new MutationObserver(() => {
