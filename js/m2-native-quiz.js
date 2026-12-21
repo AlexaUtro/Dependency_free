@@ -46,7 +46,7 @@
     let message;
     if (event.target.closest(historyButton)) {
       mount();
-      if (!historyComplete) message = 'Заполните историю зависимости, чтобы иметь возможность оценить ситуацию';
+      if (!historyComplete) message = 'Заполните историю зависимости, чтобы продолжить прохождение курса';
     } else if (event.target.closest(checklistButton) && !quiz.isComplete()) {
       message = 'Чтобы открыть чек-лист, ответьте на\u00a0все вопросы теста и\u00a0посмотрите результат.';
     }

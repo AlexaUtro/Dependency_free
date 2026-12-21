@@ -4,6 +4,7 @@
   const checklists = [{
     title: 'Признаки зависимости у\u00a0вашего близкого',
     instruction: 'ac844c2d-a761-4f5a-9b21-f7879f972c54',
+    instructionText: 'Вспомните, какие признаки вы наблюдаете, и\u00a0отметьте их в\u00a0чек-листе.',
     items: [
       'f1b6ecce-c191-42e9-9174-d6ee059f60b2',
       'ab0215ba-ad7d-43c6-a233-ec2be6aafe27',
@@ -13,6 +14,24 @@
       'eb9684c5-5200-409e-8b39-8dc3bb947e17',
       '32e9a557-222e-4945-98cc-8756ccbe912e',
       'a1097d09-7700-44fc-9b88-327caac6b552'
+    ]
+  }, {
+    title: 'Убрать триггеры дома',
+    instruction: '71ed6da5-5443-4b25-80e5-6c3b7ec8628d',
+    instructionText: 'Отметьте в\u00a0чек-листе триггеры, которые можете убрать.',
+    items: [
+      '9d3a6980-75f5-4da7-9703-1e516f6e8246',
+      '270487ca-38af-4442-9eba-c94d82878d51',
+      '8f7a45df-53d6-4e9d-a2de-3df826ecfda9',
+      '32e33fbf-7e44-4f31-9e9f-f301bc9560a9',
+      '4c36f514-e746-4fb1-a556-cb9db692f793',
+      'dcaef6bd-e2cf-4f36-8dd3-0d3043fc4a91',
+      'bd0a009c-bb02-4d4e-82d6-1728ac5d52c2',
+      '15c1a92e-f951-47b1-b580-2cd25c7e57ff',
+      '62093100-a1a4-4c99-b663-11d0e820531f',
+      '6a4b8fdd-6699-4ccf-9ddb-540d20903b01',
+      'b1d05080-c379-426a-833a-3463e7cae224',
+      '083c3b4a-1811-4d5d-a3b9-133220f20b90'
     ]
   }];
   const summaryAnchor = 'a2e64ac8-6be6-4d82-a349-8b1b78ab827d';
@@ -66,7 +85,7 @@
       const instruction = editor.querySelector('p[data-key="' + checklist.instruction + '"]');
       if (instruction && !instruction.dataset.checklistInstruction) {
         instruction.dataset.checklistInstruction = 'true';
-        instruction.textContent = 'Вспомните, какие признаки вы наблюдаете, и\u00a0отметьте их в\u00a0чек-листе.';
+        instruction.textContent = checklist.instructionText;
       }
       for (const id of checklist.items) {
         const row = editor.querySelector('p[data-key="' + id + '"]');
