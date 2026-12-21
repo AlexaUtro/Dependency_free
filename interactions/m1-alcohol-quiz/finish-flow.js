@@ -4,7 +4,7 @@
   dialog.className = 'm1-quiz-answer-dialog';
   dialog.setAttribute('aria-labelledby', 'm1-quiz-answer-message');
   dialog.innerHTML = '<div class="m1-quiz-dialog-icon" aria-hidden="true">i</div>' +
-    '<p id="m1-quiz-answer-message">Вы не выбрали вариант ответа. Выберите один из вариантов, чтобы перейти к следующему вопросу.</p>' +
+    '<p id="m1-quiz-answer-message">Вы не&nbsp;выбрали вариант ответа. Выберите один из&nbsp;вариантов, чтобы&nbsp;перейти к&nbsp;следующему вопросу.</p>' +
     '<form method="dialog"><button autofocus>ОК</button></form>';
   document.body.append(dialog);
 
