@@ -156,7 +156,13 @@ html.m1-quiz-result :is(.quiz-slide-visualizer__topBorder, .quiz-slide-visualize
 
 @media (orientation: landscape) and (max-height: 600px) {
   .quiz-tablet-skin .m1-wide-slide.m1-result-summary .player-shape-view_direction {
-    top: 24px !important;
+    top: 36px !important;
+  }
+
+  html.m1-quiz-result .m1-result-empty-controls .smartphone-control-panel {
+    background: transparent;
+    pointer-events: none;
+    visibility: hidden;
   }
 
   .quiz-tablet-skin .m1-wide-slide.m1-result-summary .published-rich-text :is(p, span) {

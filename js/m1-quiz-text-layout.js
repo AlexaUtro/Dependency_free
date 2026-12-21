@@ -75,6 +75,7 @@
     const skin = slide.closest('.quiz-tablet-skin');
     const controls = skin.querySelector('.smartphone-control-panel');
     const hasVisibleButtons = [...(controls?.querySelectorAll('button') || [])].some(button => button.getClientRects().length);
+    skin.classList.toggle('m1-result-empty-controls', !hasVisibleButtons);
     const bottom = hasVisibleButtons ? stage.bottom : skin.getBoundingClientRect().bottom;
     const target = Math.min(23, Math.max(15, (bottom - stage.top) * 0.105));
     for (let size = target; size >= 10; size -= 0.5) {
@@ -102,7 +103,10 @@
     slide.style.setProperty('--m1-slide-text-left', ((bounds.left + gutter - stage.left) / scale) + 'px');
     slide.style.setProperty('--m1-slide-text-width', ((bounds.width - 2 * gutter) / scale) + 'px');
     slide.classList.add('m1-wide-slide');
-    if (!result) fitQuestion(slide, scale);
+    if (!result) {
+      skin.classList.remove('m1-result-empty-controls');
+      fitQuestion(slide, scale);
+    }
     else {
       slide.classList.remove('m1-fit-question');
       fitResult(slide, summary, scale);
