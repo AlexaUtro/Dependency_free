@@ -1,17 +1,16 @@
 /* Alcohol quiz trial: show the result action after the last answer. */
 (() => {
-  const notice = document.createElement('div');
-  notice.className = 'm1-quiz-answer-notice';
-  notice.setAttribute('role', 'status');
-  document.body.append(notice);
-  let noticeTimer;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'm1-quiz-answer-dialog';
+  dialog.setAttribute('aria-labelledby', 'm1-quiz-answer-message');
+  dialog.innerHTML = '<div class="m1-quiz-dialog-icon" aria-hidden="true">i</div>' +
+    '<p id="m1-quiz-answer-message">Вы не выбрали вариант ответа. Выберите один из вариантов, чтобы перейти к следующему вопросу.</p>' +
+    '<form method="dialog"><button autofocus>ОК</button></form>';
+  document.body.append(dialog);
 
-  document.addEventListener('click', event => {
-    if (!event.target.closest('button.m1-quiz-awaiting-answer')) return;
-    notice.textContent = 'Ответьте, пожалуйста, на вопрос, прежде чем идти дальше.';
-    clearTimeout(noticeTimer);
-    noticeTimer = setTimeout(() => { notice.textContent = ''; }, 4500);
-  }, true);
+  document.addEventListener('m1-quiz-answer-required', () => {
+    if (!dialog.open) dialog.showModal();
+  });
 
   function refresh() {
     const controls = document.querySelector('.smartphone-control-panel, .quiz-control-panel');
@@ -28,7 +27,6 @@
     const answered = Boolean(question?.querySelector('.choice-view__choice-container[aria-checked="true"]'));
     const awaitingAnswer = Boolean(question?.querySelector('.choice-view') && !answered);
     next?.classList.toggle('m1-quiz-awaiting-answer', awaitingAnswer);
-    if (!awaitingAnswer && notice.textContent) notice.textContent = '';
     const showResultButton = finalQuestion && answered;
     if (next && showResultButton && !next.querySelector('.m1-alcohol-result-label')) {
       const label = document.createElement('span');

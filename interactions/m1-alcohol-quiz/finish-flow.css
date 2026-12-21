@@ -31,20 +31,44 @@ html button.m1-quiz-awaiting-answer {
   cursor: default;
 }
 
-.m1-quiz-answer-notice:not(:empty) {
-  position: fixed;
-  z-index: 20;
-  inset-inline: 16px;
-  inset-block-end: 72px;
-  width: fit-content;
-  max-width: calc(100% - 32px);
+.m1-quiz-answer-dialog {
   box-sizing: border-box;
-  margin-inline: auto;
-  padding: 8px 14px;
-  border-radius: 8px;
-  background: #0a466e;
-  color: #fff;
+  width: min(390px, calc(100% - 32px));
+  padding: 22px 24px;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: 0 4px 18px #0002;
+  background: #fff;
+  color: #59636f;
   text-align: center;
-  font: 14px/1.35 Roboto, Arial, sans-serif;
-  pointer-events: none;
+  font: 16px/1.35 Roboto, Arial, sans-serif;
+}
+
+.m1-quiz-answer-dialog::backdrop {
+  background: #0005;
+}
+
+.m1-quiz-dialog-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+.m1-quiz-answer-dialog p {
+  margin: 12px 0 16px;
+}
+
+.m1-quiz-answer-dialog button {
+  min-height: 36px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: #0a466e;
+  font: inherit;
+  cursor: pointer;
 }
