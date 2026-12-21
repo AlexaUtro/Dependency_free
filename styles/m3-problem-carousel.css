@@ -1,0 +1,46 @@
+.m3-problem-carousel {
+  margin-block: 12px 24px;
+}
+
+.m3-problem-carousel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.m3-problem-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+  color: #0a466e;
+  font: 14px/1.2 Roboto, Arial, sans-serif;
+}
+
+.m3-problem-carousel-controls button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #0a466e;
+  color: #fff;
+  font: 28px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.m3-problem-carousel-controls button:focus-visible {
+  outline: 2px solid #0a466e;
+  outline-offset: 3px;
+}
+
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 600px) {
+  .m3-problem-carousel img {
+    width: min(100%, calc((100dvh - 100px) * 16 / 9));
+    margin-inline: auto;
+  }
+}
