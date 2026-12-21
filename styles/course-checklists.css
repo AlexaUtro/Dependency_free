@@ -33,3 +33,8 @@
 .course-checklist-summary li + li {
   margin-block-start: 8px;
 }
+
+.course-checklist-label span,
+.course-checklist-summary li {
+  white-space: pre-line;
+}

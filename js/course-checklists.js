@@ -33,6 +33,28 @@
       'b1d05080-c379-426a-833a-3463e7cae224',
       '083c3b4a-1811-4d5d-a3b9-133220f20b90'
     ]
+  }, {
+    title: 'Доказательства для\u00a0врача',
+    instruction: '74ffbba5-2093-4275-b429-9a0ee79de49d',
+    instructionText: 'Отметьте в\u00a0чек-листе все, что можете собрать.',
+    summaryDetails: {
+      '78857f4d-1e7b-4df4-841c-5169292a03e7': [
+        '06df90df-7513-4c44-8d7b-da7a2e33b7f5',
+        '095870bf-dfce-45d5-9237-0880dc6ec697',
+        '26ef6dbf-03fb-405c-89e8-fe80e46c9194'
+      ]
+    },
+    items: [
+      '8680166a-e18a-4274-9f6f-0e537cfa52ff',
+      '82ef002e-fa8b-480f-b6f9-7d2200cafce6',
+      '78857f4d-1e7b-4df4-841c-5169292a03e7',
+      'c7250edc-4bb7-4221-8343-d2fbcde3b919',
+      '0f89f2ea-f121-4078-aed7-2eda46e4f738',
+      '0b04c814-82a8-4d00-8144-22a9e9643645',
+      '0590198b-92eb-49bb-ab04-a1075a480791',
+      '142bc671-bb62-4695-8296-d294c8bc98a0',
+      'a52b8d1b-21ed-4a09-8eb9-0ab2188f8a54'
+    ]
   }];
   const summaryAnchor = 'a2e64ac8-6be6-4d82-a349-8b1b78ab827d';
   const selections = new Map();
@@ -90,7 +112,9 @@
       for (const id of checklist.items) {
         const row = editor.querySelector('p[data-key="' + id + '"]');
         if (!row || row.querySelector('.course-checklist-check')) continue;
-        const text = row.textContent.replace(/^\s*☐\s*/, '').replace(/\u200b/g, '').trim();
+        const copy = row.cloneNode(true);
+        copy.querySelectorAll('br').forEach(lineBreak => lineBreak.replaceWith('\n'));
+        const text = copy.textContent.replace(/^\s*☐\s*/, '').replace(/\u200b/g, '').trim();
         if (!text) continue;
         const label = document.createElement('label');
         label.className = 'course-checklist-label';
@@ -105,8 +129,12 @@
         row.setAttribute('contenteditable', 'false');
         row.replaceChildren(label);
         input.addEventListener('change', () => {
-          if (input.checked) selections.set(id, text);
-          else selections.delete(id);
+          if (input.checked) {
+            const details = (checklist.summaryDetails?.[id] || []).map(key =>
+              editor.querySelector('p[data-key="' + key + '"]')?.textContent.trim()
+            ).filter(Boolean);
+            selections.set(id, [text, ...details].join(' '));
+          } else selections.delete(id);
           try {
             localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(selections)));
           } catch {
