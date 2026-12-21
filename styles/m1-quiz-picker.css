@@ -5,9 +5,10 @@
 }
 
 .m1-quiz-picker-controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: var(--inner-max-width, 720px);
+  margin-inline: auto;
   gap: 12px;
 }
 
@@ -23,8 +24,7 @@
   cursor: pointer;
 }
 
-.m1-quiz-picker-controls button[aria-expanded="true"],
-.m1-quiz-picker-controls button:hover {
+.m1-quiz-picker-controls button[aria-expanded="true"] {
   color: #fff;
   background: #0a466e;
 }
