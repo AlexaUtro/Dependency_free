@@ -69,6 +69,10 @@
 }
 
 @media (hover: none) and (pointer: coarse), (max-width: 600px) {
+  .m1-quiz-picker {
+    margin-top: 3px;
+  }
+
   .m1-quiz-picker-controls {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
