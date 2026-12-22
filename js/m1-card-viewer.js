@@ -5,7 +5,8 @@
     'drugs_emo', 'drugs_fin', 'drugs_soc',
     'gambling_emo', 'gambling_fin', 'gambling_soc',
     'todler_back', 'kid_back', 'teen_back'
-  ].map(name => 'img[src$="/M4_' + name + '.webp"]').join(', ');
+  ].map(name => 'M4_' + name).concat(['M5_alcohol_back', 'M5_drugs_back', 'M5_gambling_back'])
+    .map(name => 'img[src$="/' + name + '.webp"]').join(', ');
   const backImages = 'img[src$="/M1_alcohol_back.webp"], img[src$="/M1_drugs_back.webp"], img[src$="/M1_gambling_back.webp"], ' + mobileBackImages;
   const dialog = document.createElement('dialog');
   dialog.className = 'm1-card-viewer';
