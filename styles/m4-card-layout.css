@@ -3,7 +3,7 @@
   padding-block-start: calc(665 / 380 * 100%);
 }
 
-/* Fit the original square backs inside the module 5 portrait frames. */
-._GhNbmC img:is([src$="/a4590e99-068b-11f1-afe6-ae0db92a289d.png"], [src$="/e6d6eb9e-06a3-11f1-8c42-9a5c27d099db.png"], [src$="/b15ff336-068b-11f1-afe6-ae0db92a289d.png"]) {
+/* Fit the new backs inside the module 5 portrait frames. */
+._GhNbmC img:is([src$="/M5_alcohol_back.webp"], [src$="/M5_drugs_back.webp"], [src$="/M5_gambling_back.webp"]) {
   object-fit: contain !important;
 }
