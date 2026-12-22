@@ -55,6 +55,29 @@
       '142bc671-bb62-4695-8296-d294c8bc98a0',
       'a52b8d1b-21ed-4a09-8eb9-0ab2188f8a54'
     ]
+  }, {
+    title: 'Защита семьи за\u00a024 часа',
+    items: [
+      '17aa71b3-884f-423f-8fe1-284d28e13307',
+      'd7c578af-57b3-45bf-9649-a3251aa661d2',
+      '915d54c0-2f7e-4a7e-8cf7-601c2c144b5e',
+      '91146579-a33e-4e24-8801-2cef4fcc4e06',
+      '2fcbba3c-7ccb-491c-853c-848d5996d670',
+      '6a62fb39-1acc-4f6f-8931-20e22f5ae1ba',
+      '91d8a937-f107-4e1f-9465-ad09d2a1c826',
+      'eed61b80-1495-4af6-ac49-8e2e1ef3ec79',
+      '2b35cb5d-e8b0-40c8-a05c-8a1682e99be4',
+      '5e90fc7a-1840-45a5-942f-e399f0adff28',
+      '63fa9801-01d5-40ea-b934-f53de2374b38',
+      '963ab002-ecd2-4c4d-baeb-afb8f0343ffe',
+      '638276e5-8136-444d-ba66-0faeb7ddb53b',
+      '786a1dea-f871-4528-9483-6565facb0f98',
+      'bed207d5-e66d-4e64-808b-593add9f616e',
+      'e50342a5-0b0f-405d-a6b4-a8bd8242a5f4',
+      'bbbba213-205b-4166-996c-a3fd6f5ee17f',
+      '0c2cea67-56cf-4ebc-a73d-9136a717d0cc',
+      '5655baf5-d816-4715-8934-e41cedcaf958'
+    ]
   }];
   const summaryAnchor = 'a2e64ac8-6be6-4d82-a349-8b1b78ab827d';
   const selections = new Map();
@@ -104,7 +127,7 @@
     if (!editor) return;
 
     for (const checklist of checklists) {
-      const instruction = editor.querySelector('p[data-key="' + checklist.instruction + '"]');
+      const instruction = checklist.instruction && editor.querySelector('p[data-key="' + checklist.instruction + '"]');
       if (instruction && !instruction.dataset.checklistInstruction) {
         instruction.dataset.checklistInstruction = 'true';
         instruction.textContent = checklist.instructionText;
