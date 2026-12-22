@@ -1,6 +1,6 @@
 (() => {
   const desktop = matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
-  const backImages = 'img[src$="/M1_alcohol_back.webp"], img[src$="/M1_drugs_back.webp"], img[src$="/M1_gambling_back.webp"]';
+  const backImages = 'img[src$="/M1_alcohol_back.webp"], img[src$="/M1_drugs_back.webp"], img[src$="/M1_gambling_back.webp"], img[src$="/M4_alcohol_emo.webp"], img[src$="/M4_alcohol_fin.webp"], img[src$="/M4_alcohol_soc.webp"], img[src$="/M4_drugs_emo.webp"], img[src$="/M4_drugs_fin.webp"], img[src$="/M4_drugs_soc.webp"], img[src$="/M4_gambling_emo.webp"], img[src$="/M4_gambling_fin.webp"], img[src$="/M4_gambling_soc.webp"]';
   const dialog = document.createElement('dialog');
   dialog.className = 'm1-card-viewer';
   dialog.setAttribute('aria-label', 'Оборот флип-карточки');
