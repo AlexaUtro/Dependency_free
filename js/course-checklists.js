@@ -79,6 +79,7 @@
       '5655baf5-d816-4715-8934-e41cedcaf958'
     ]
   }];
+  const checklistStarts = checklists.map(({items}) => 'p[data-key="' + items[0] + '"]').join(', ');
   const summaryAnchor = 'a2e64ac8-6be6-4d82-a349-8b1b78ab827d';
   const selections = new Map();
   let pending = false;
@@ -125,6 +126,10 @@
     pending = false;
     const editor = document.querySelector('.player-rich-text-editor');
     if (!editor) return;
+
+    for (const row of editor.querySelectorAll(checklistStarts)) {
+      row.closest('.continue-block-group')?.classList.add('course-checklist-group');
+    }
 
     for (const checklist of checklists) {
       const instruction = checklist.instruction && editor.querySelector('p[data-key="' + checklist.instruction + '"]');
@@ -193,8 +198,8 @@
     if (summary) renderSummary(summary);
   });
   new MutationObserver(() => {
-    // The player can replace the rows when opening this checklist. Mount before paint.
-    if (document.querySelector('[data-key="0228e527-e76a-40df-b3d9-89c7b800c79c"]')) {
+    // The player can replace the rows when opening a checklist. Mount before paint.
+    if (document.querySelector(checklistStarts)) {
       mount();
       return;
     }

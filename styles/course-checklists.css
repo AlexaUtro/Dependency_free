@@ -39,6 +39,6 @@
   white-space: pre-line;
 }
 
-.continue-block-group:has([data-key="0228e527-e76a-40df-b3d9-89c7b800c79c"]) {
+.continue-block-group.course-checklist-group {
   transition: none;
 }
