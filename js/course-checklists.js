@@ -78,6 +78,17 @@
       '0c2cea67-56cf-4ebc-a73d-9136a717d0cc',
       '5655baf5-d816-4715-8934-e41cedcaf958'
     ]
+  }, {
+    title: 'Помощь зависимому близкому',
+    items: [
+      'ee087c62-cf08-4b68-8f1c-409a5710131f',
+      '8f68a397-419c-46d1-9b19-64cb3cafb8e0',
+      '415ecc5e-41df-4693-a755-23ae7cd41544',
+      '13ddb522-d292-401e-ba18-1fd9dc15068e',
+      '6a6133aa-5438-4a21-9198-1ccdc1a6c372',
+      'cc5581bd-00ad-4b4f-8199-87f243b0197b',
+      '24f9b730-d549-4e9b-81fb-6ba5b5616c8e'
+    ]
   }];
   const checklistStarts = checklists.map(({items}) => 'p[data-key="' + items[0] + '"]').join(', ');
   const summaryAnchor = 'a2e64ac8-6be6-4d82-a349-8b1b78ab827d';
