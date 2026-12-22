@@ -193,6 +193,11 @@
     if (summary) renderSummary(summary);
   });
   new MutationObserver(() => {
+    // The player can replace the rows when opening this checklist. Mount before paint.
+    if (document.querySelector('[data-key="0228e527-e76a-40df-b3d9-89c7b800c79c"]')) {
+      mount();
+      return;
+    }
     if (!pending) {
       pending = true;
       requestAnimationFrame(mount);
