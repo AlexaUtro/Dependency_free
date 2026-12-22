@@ -2,6 +2,7 @@
 (() => {
   const carousels = [{
     hintKey: 'e5632718-782c-4bf5-9134-c960a41ff29d',
+    preloadSlides: true,
     label: 'Истории семьи Марины',
     slides: [
       ['M3_01_husband.webp', 'Муж Марины'],
