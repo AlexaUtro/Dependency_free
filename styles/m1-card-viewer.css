@@ -20,12 +20,6 @@
   cursor: pointer;
 }
 
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-  ._M60jwe .m1-card-enlarge {
-    display: block;
-  }
-}
-
 .m1-card-viewer {
   box-sizing: border-box;
   width: 100%;
@@ -70,7 +64,7 @@
   cursor: pointer;
 }
 
-._M60jwe .m4-card-enlarge {
+._M60jwe .m1-card-enlarge {
   display: block;
   min-height: 44px;
 }
