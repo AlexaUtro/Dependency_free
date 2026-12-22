@@ -216,21 +216,23 @@
 }
 
 /* Match the space above each quiz at its checklist button. */
-:is(.m2-native-quiz, .m3-native-quiz, .m4-native-quiz, .m5-native-quiz) {
+:is(.m2-native-quiz, .m3-native-quiz, .m4-native-quiz, .later-course-quiz) {
   margin-block-end: 0;
 }
 
-._uCXc-o:has(.m2-native-quiz, .m3-native-quiz, .m4-native-quiz, .m5-native-quiz) {
+._uCXc-o:has(.m2-native-quiz, .m3-native-quiz, .m4-native-quiz, .later-course-quiz) {
   padding-bottom: 0 !important;
 }
 
 ._uCXc-o:has(button[data-focus-block-key="594accb6-d2a0-4272-88c0-1516cfc4df1d"],
   button[data-focus-block-key="beb89aeb-db82-4739-9a9d-343d51bd264d"],
   button[data-focus-block-key="e6890497-3a5f-43f1-a4e6-7ff76437cb09"],
-  button[data-focus-block-key="53563cc4-f7e3-4373-84d9-9051f0ee605a"]) {
+  button[data-focus-block-key="d6cd2357-548b-4b8e-9d0e-3fcbbb7d6673"],
+  button[data-focus-block-key="60c1e823-da93-4d84-98cb-617ac240b22d"],
+  button[data-focus-block-key="2c02c133-ea51-4e0c-8ac1-8fe394102330"]) {
   padding-top: 24px !important;
 }
 
-.m4-native-quiz p {
+:is(.m4-native-quiz, .later-course-quiz) p {
   white-space: pre-line;
 }
