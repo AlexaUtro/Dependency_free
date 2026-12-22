@@ -11,6 +11,7 @@
   }, {
     hintKey: '720fcf3b-ae47-4388-b32b-4fb7fa8a5352',
     label: 'Кризис в семье Марины',
+    preloadSlides: true,
     slides: [
       ['M4_01_signs.webp', 'Признаки'],
       ['M4_02_proofs.webp', 'Доказательства'],
@@ -19,7 +20,7 @@
   }];
   let pending = false;
 
-  function mountCarousel({hintKey, label, slides}) {
+  function mountCarousel({hintKey, label, slides, preloadSlides}) {
     const hint = document.querySelector('p[data-key="' + hintKey + '"]');
     if (!hint || hint.nextElementSibling?.matches('.course-slide-carousel')) return;
 
@@ -30,8 +31,18 @@
     const image = document.createElement('img');
     image.width = 1440;
     image.height = 810;
-    image.loading = 'lazy';
+    image.loading = preloadSlides ? 'eager' : 'lazy';
     image.decoding = 'async';
+
+    if (preloadSlides) {
+      image.addEventListener('load', () => {
+        for (const [file] of slides.slice(1)) {
+          const preview = new Image();
+          preview.fetchPriority = 'low';
+          preview.src = './data/islru-10281117/' + file;
+        }
+      }, {once: true});
+    }
 
     const controls = document.createElement('div');
     controls.className = 'course-slide-carousel-controls';
