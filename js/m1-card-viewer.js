@@ -1,6 +1,12 @@
 (() => {
   const desktop = matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
-  const backImages = 'img[src$="/M1_alcohol_back.webp"], img[src$="/M1_drugs_back.webp"], img[src$="/M1_gambling_back.webp"], img[src$="/M4_alcohol_emo.webp"], img[src$="/M4_alcohol_fin.webp"], img[src$="/M4_alcohol_soc.webp"], img[src$="/M4_drugs_emo.webp"], img[src$="/M4_drugs_fin.webp"], img[src$="/M4_drugs_soc.webp"], img[src$="/M4_gambling_emo.webp"], img[src$="/M4_gambling_fin.webp"], img[src$="/M4_gambling_soc.webp"]';
+  const mobileBackImages = [
+    'alcohol_emo', 'alcohol_fin', 'alcohol_soc',
+    'drugs_emo', 'drugs_fin', 'drugs_soc',
+    'gambling_emo', 'gambling_fin', 'gambling_soc',
+    'todler_back', 'kid_back', 'teen_back'
+  ].map(name => 'img[src$="/M4_' + name + '.webp"]').join(', ');
+  const backImages = 'img[src$="/M1_alcohol_back.webp"], img[src$="/M1_drugs_back.webp"], img[src$="/M1_gambling_back.webp"], ' + mobileBackImages;
   const dialog = document.createElement('dialog');
   dialog.className = 'm1-card-viewer';
   dialog.setAttribute('aria-label', 'Оборот флип-карточки');
@@ -22,21 +28,24 @@
   });
 
   function addControls() {
-    if (!desktop.matches) return;
-    for (const back of document.querySelectorAll(backImages)) {
+    const availableImages = desktop.matches ? backImages : mobileBackImages;
+    for (const back of document.querySelectorAll(availableImages)) {
       const frame = back.closest('._ajBEuR');
       if (!frame || frame.querySelector('.m1-card-enlarge')) continue;
 
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'm1-card-enlarge';
+      if (back.matches(mobileBackImages)) button.classList.add('m4-card-enlarge');
       button.textContent = 'На весь экран';
       button.setAttribute('aria-haspopup', 'dialog');
-      button.addEventListener('keydown', event => event.stopPropagation());
+      for (const type of ['keydown', 'pointerdown', 'pointerup', 'touchstart', 'touchend']) {
+        button.addEventListener(type, event => event.stopPropagation());
+      }
       button.addEventListener('click', event => {
         event.stopPropagation();
         const currentBack = frame.querySelector(backImages);
-        if (!desktop.matches || !currentBack || dialog.open) return;
+        if (!currentBack || !frame.closest('._M60jwe') || dialog.open) return;
         opener = button;
         image.alt = currentBack.alt || 'Оборот флип-карточки';
         image.src = currentBack.currentSrc || currentBack.src;

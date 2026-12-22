@@ -69,3 +69,20 @@
   font: 28px/1 sans-serif;
   cursor: pointer;
 }
+
+._M60jwe .m4-card-enlarge {
+  display: block;
+  min-height: 44px;
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .m1-card-viewer {
+    padding: 48px 8px 8px;
+  }
+
+  .m1-card-viewer button {
+    width: 44px;
+    height: 44px;
+    top: 2px;
+  }
+}
