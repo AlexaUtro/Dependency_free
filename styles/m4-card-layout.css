@@ -1,0 +1,4 @@
+/* Give both sides of the three portrait card sets the same frame. */
+._ajBEuR:has(img:is([src$="/M4_alcohol.webp"], [src$="/M4_drugs.webp"], [src$="/M4_gambling.webp"])) {
+  padding-block-start: calc(665 / 380 * 100%);
+}
