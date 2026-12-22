@@ -2,3 +2,8 @@
 ._ajBEuR:has(img:is([src$="/M4_alcohol.webp"], [src$="/M4_drugs.webp"], [src$="/M4_gambling.webp"], [src$="/M4_todler.webp"], [src$="/M4_kid.webp"], [src$="/M4_teen.webp"])) {
   padding-block-start: calc(665 / 380 * 100%);
 }
+
+/* Fit the original square backs inside the module 5 portrait frames. */
+._GhNbmC img:is([src$="/a4590e99-068b-11f1-afe6-ae0db92a289d.png"], [src$="/e6d6eb9e-06a3-11f1-8c42-9a5c27d099db.png"], [src$="/b15ff336-068b-11f1-afe6-ae0db92a289d.png"]) {
+  object-fit: contain !important;
+}
