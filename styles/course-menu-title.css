@@ -1,0 +1,5 @@
+/* Preserve nonbreaking punctuation in the course title in the side menu. */
+._W4CRpc > ._MiAzH5 {
+  word-break: normal;
+  overflow-wrap: normal;
+}
